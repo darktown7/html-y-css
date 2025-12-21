@@ -1,144 +1,108 @@
-/* =========================
-1) RESET + BASE
-========================= */
-* {
+    /* ===== RESET ===== */
+    * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-}
+    }
 
-body {
+    body {
     font-family: Arial, Helvetica, sans-serif;
     background: #f6f7fb;
     color: #111827;
     line-height: 1.6;
-}
+    }
 
-/* =========================
-2) CONTENEDOR
-========================= */
-.contenedor {
+    /* ===== CONTENEDOR ===== */
+    .contenedor {
     width: 92%;
-    max-width: 980px;
+    max-width: 1000px;
     margin: 22px auto;
-}
+    }
 
-/* =========================
-3) HEADER (más moderno)
-========================= */
-.header {
+    /* ===== HEADER (TASK 2: FLEXBOX) ===== */
+    .header {
     background: linear-gradient(135deg, #2563eb, #7c3aed);
     color: white;
-    padding: 26px 0;
-}
+    padding: 18px 4%;
+    display: flex;                 /* TASK 2 */
+    justify-content: space-between; /* TASK 2 */
+    align-items: center;            /* TASK 2 */
+    gap: 16px;
+    flex-wrap: wrap;
+    }
 
-.header h1 {
-    width: 92%;
-    max-width: 980px;
-    margin: 0 auto 12px auto;
-    font-size: 28px;
-}
+    .header h1 {
+    font-size: 26px;
+    }
 
-.header nav {
-    width: 92%;
-    max-width: 980px;
-    margin: 0 auto;
-}
-
-/* =========================
-4) MENÚ
-========================= */
-.menu {
+    /* ===== MENÚ ===== */
+    .menu {
     list-style: none;
     display: flex;
+    justify-content: space-evenly;  /* TASK 2: enlaces uniformes */
+    align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-}
+    }
 
-.menu a {
+    .menu a {
     text-decoration: none;
     color: white;
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.16);
     border: 1px solid rgba(255, 255, 255, 0.25);
     padding: 8px 12px;
     border-radius: 999px;
     transition: 0.2s;
-}
+    }
 
-.menu a:hover {
+    .menu a:hover {
     background: rgba(255, 255, 255, 0.28);
     transform: translateY(-1px);
-}
+    }
 
-/* =========================
-5) SECCIONES (tarjetas)
-========================= */
-.seccion {
+    /* ===== SECCIONES ===== */
+    .seccion {
     background: #ffffff;
     padding: 18px;
     margin-bottom: 18px;
     border-radius: 14px;
-    box-shadow: 0 8px 22px rgba(17, 24, 39, 0.08);
     border: 1px solid #eef2f7;
-}
+    box-shadow: 0 8px 22px rgba(17, 24, 39, 0.08);
+    }
 
-.seccion h2 {
-    font-size: 20px;
+    .seccion h2 {
     margin-bottom: 10px;
+    }
+
+    .seccion h3 {
+    margin-top: 14px;
+    margin-bottom: 8px;
+    font-size: 16px;
     color: #0f172a;
-}
+    }
 
-.seccion p {
-    color: #374151;
-}
-
-/* =========================
-6) LISTA DE PROYECTOS
-========================= */
-.lista {
-    padding-left: 18px;
-    margin-top: 10px;
-}
-
-.lista li {
-    margin: 8px 0;
-}
-
-.lista a {
-    color: #2563eb;
-    text-decoration: none;
-}
-
-.lista a:hover {
-    text-decoration: underline;
-}
-
-/* =========================
-7) FORMULARIO (simple y lindo)
-========================= */
-.formulario {
+    /* ===== FORMULARIO ===== */
+    .formulario {
     display: flex;
     flex-direction: column;
     gap: 10px;
     margin-top: 12px;
-}
+    }
 
-.formulario input {
+    .formulario input {
     padding: 11px 12px;
     border: 1px solid #d1d5db;
     border-radius: 10px;
     font-size: 14px;
-    background: #ffffff;
-}
+    }
 
-.formulario input:focus {
+    .formulario input:focus {
     outline: none;
     border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
+    }
 
-/* Botón */
-.formulario button {
+    .formulario button {
     border: none;
     padding: 11px 14px;
     border-radius: 10px;
@@ -148,56 +112,99 @@ body {
     cursor: pointer;
     width: fit-content;
     transition: 0.2s;
-}
+    }
 
-.formulario button:hover {
+    .formulario button:hover {
     background: #1d4ed8;
     transform: translateY(-1px);
-}
+    }
 
-/* =========================
-8) GALERÍA MASCOTAS (más pro, pero básica)
-========================= */
-.galeria {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin-top: 14px;
-}
+    /* ===== TASK 3: PROYECTOS CON GRID ===== */
+    .proyectos-grid {
+    display: grid; /* TASK 3 */
+    grid-template-columns: repeat(3, 1fr); /* TASK 3 */
+    gap: 14px; /* TASK 3 */
+    margin-top: 12px;
+    }
 
-.tarjeta {
-    background: #ffffff;
-    border-radius: 14px;
-    overflow: hidden;
+    .proyecto-card {
+    background: #f9fafb;
     border: 1px solid #eef2f7;
-    box-shadow: 0 8px 22px rgba(17, 24, 39, 0.08);
-}
+    border-radius: 14px;
+    padding: 14px;
+    transition: 0.25s;
+    }
 
-.tarjeta img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    display: block;
-}
+    .proyecto-card h3 {
+    margin: 0 0 6px;
+    }
 
-.tarjeta h3 {
-    padding: 12px 12px 0 12px;
-    margin: 0;
-    font-size: 16px;
-    color: #0f172a;
-}
-
-.tarjeta p {
-    padding: 6px 12px 14px 12px;
-    margin: 0;
-    font-size: 14px;
+    .proyecto-card p {
+    margin: 0 0 10px;
     color: #374151;
-}
+    font-size: 14px;
+    }
 
-/* =========================
-9) BOTÓN VOLVER
-========================= */
-.volver {
+    .proyecto-card a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+    }
+
+    .proyecto-card a:hover {
+    text-decoration: underline;
+    }
+
+    .proyecto-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(17, 24, 39, 0.12);
+    }
+
+    /* ===== TASK 4: GALERÍA FLEXBOX (filas) ===== */
+    .galeria-flex {
+    display: flex;        /* TASK 4 */
+    flex-wrap: wrap;      /* TASK 4 */
+    gap: 12px;
+    }
+
+    .galeria-flex img {
+    width: calc(33.333% - 8px);
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(17, 24, 39, 0.12);
+    transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .galeria-flex img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 14px 30px rgba(17, 24, 39, 0.18);
+    }
+
+    /* ===== TASK 4: GALERÍA GRID (mosaico) ===== */
+    .galeria-grid {
+    display: grid; /* TASK 4 */
+    grid-template-columns: repeat(3, 1fr); /* TASK 4 */
+    gap: 12px;
+    margin-top: 10px;
+    }
+
+    .galeria-grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(17, 24, 39, 0.12);
+    transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .galeria-grid img:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 14px 30px rgba(17, 24, 39, 0.18);
+    }
+
+    /* ===== ENLACE VOLVER ===== */
+    .volver {
     display: inline-block;
     margin-top: 14px;
     padding: 9px 12px;
@@ -206,43 +213,48 @@ body {
     color: #1d4ed8;
     text-decoration: none;
     font-weight: bold;
-}
+    }
 
-.volver:hover {
+    .volver:hover {
     background: #dbeafe;
-}
+    }
 
-/* =========================
-10) FOOTER
-========================= */
-.footer {
-    background: #ffffff;
-    border-top: 1px solid #e5e7eb;
-    padding: 14px 0;
+    /* ===== FOOTER ===== */
+    .footer {
     text-align: center;
     color: #6b7280;
-}
-
-/* =  ========================
-11) RESPONSIVE (celular)
-========================= */
-@media (max-width: 900px) {
-    .galeria {
-    grid-template-columns: repeat(2, 1fr);
+    padding: 14px 0 24px;
     }
-}
 
-@media (max-width: 600px) {
-    .galeria {
-    grid-template-columns: 1fr;
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+    .proyectos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .galeria-flex img {
+        width: calc(50% - 6px);
+    }
+
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    }
+
+    @media (max-width: 600px) {
+    .proyectos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria-flex img {
+        width: 100%;
+    }
+
+    .galeria-grid {
+        grid-template-columns: 1fr;
     }
 
     .header h1 {
-    font-size: 24px;
+        font-size: 22px;
     }
-}
-.tarjeta:hover {
-    transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 16px 35px rgba(17, 24, 39, 0.18);
-}
-
+    }
